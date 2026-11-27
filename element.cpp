@@ -109,10 +109,12 @@ Element operator%(const Element &left, const Element &right)
     }
     return Element(left.intValue() % right.intValue());
 }
+/*
 std::ostream &operator<<(std::ostream &os, const Element &e)
 {
-    e.Print(os);
+    return e.Print(os);
 }
+*/
 void Element::Print(std::ostream &os) const
 {
     if (double_type)
