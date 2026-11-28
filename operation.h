@@ -16,6 +16,10 @@ public:
     Operation(const Operation &other);
     Element *Clone() const override;
     Operation &operator=(Operation other);
+    double Value() const override;
+    double DoubleValue() const override;
+    int intValue() const override;
+    bool isDouble() const override;
     virtual ~Operation();
     friend std::ostream &operator<<(std::ostream &, const Operation &);
     void Print(std::ostream &os) const override;

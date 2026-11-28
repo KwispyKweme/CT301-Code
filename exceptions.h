@@ -17,8 +17,8 @@ class DivideByZeroError : public std::domain_error
 public:
     DivideByZeroError(const std::string &message) : std::domain_error(message) {}
 };
-class ModuloByZeroError : public std::domain_error
+class ModuloByDoubleError : public std::domain_error
 {
 public:
-    ModuloByZeroError(const std::string &message) : std::domain_error(message) {}
+    ModuloByDoubleError(const std::string &message) : std::domain_error(message) {}
 };

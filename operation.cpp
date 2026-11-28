@@ -32,6 +32,65 @@ Element *Operation::Clone() const
 {
     return new Operation(*this);
 }
+double Operation::Value() const
+{
+    if (leftElem->isDouble() || rightElem->isDouble())
+    {
+        double left = leftElem->DoubleValue();
+        double right = rightElem->DoubleValue();
+        switch (op)
+        {
+        case '+':
+            return left + right;
+        case '-':
+            return left - right;
+        case '*':
+            return left * right;
+        case '/':
+            if (right == 0)
+            {
+                throw DivideByZeroError("Cannot divide by Zero");
+            }
+            return left / right;
+        case '%':
+            throw ModuloByDoubleError("Cannot use Modulo on Floating-Point values");
+        default:
+            throw InvalidOperator("Invalid Mathematical Operator");
+        }
+    }
+    else
+    {
+        int left = leftElem->intValue();
+        int right = rightElem->intValue();
+        switch (op)
+        {
+        case '+':
+            return left + right;
+        case '-':
+            return left - right;
+        case '*':
+            return left * right;
+        case '/':
+            if (right == 0)
+            {
+                throw DivideByZeroError("Can't divide by Zero");
+            }
+            return left / right;
+        case '%':
+            if (right == 0)
+            {
+                throw DivideByZeroError("Cannot do Modulo by Zero");
+            }
+            return left % right;
+        default:
+            throw InvalidOperator("Invalid Mathematical Operator");
+        }
+    }
+}
+bool Operation::isDouble() const
+{
+}
+
 Operation::~Operation()
 {
     delete leftElem;
