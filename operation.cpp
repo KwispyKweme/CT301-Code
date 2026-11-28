@@ -90,6 +90,34 @@ double Operation::Value() const
 bool Operation::isDouble() const
 {
 }
+int Operation::intValue() const
+{
+    int left = leftElem->intValue();
+    int right = rightElem->intValue();
+    switch (op)
+    {
+    case '+':
+        return left + right;
+    case '-':
+        return left - right;
+    case '*':
+        return left * right;
+    case '/':
+        if (right == 0)
+        {
+            throw DivideByZeroError("Can't divide by Zero");
+        }
+        return left / right;
+    case '%':
+        if (right == 0)
+        {
+            throw DivideByZeroError("Cannot do Modulo by Zero");
+        }
+        return left % right;
+    default:
+        throw InvalidOperator("Invalid Mathematical Operator");
+    }
+}
 
 Operation::~Operation()
 {
