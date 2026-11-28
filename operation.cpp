@@ -23,9 +23,14 @@ Operation::Operation(const std::string &element)
         throw InvalidOperator("Invalid operator");
     }
 }
-
-Operation::Operation(const Element &leftElem, char op, const Element &rightElem) : leftElem(leftElem), op(op), rightElem(rightElem)
+/*
+Operation::Operation(const Element &leftElem, char op, const Element &rightElem) : leftElem(&leftElem), op(op), rightElem(&rightElem)
 {
+}
+*/
+Element *Operation::Clone() const
+{
+    return new Operation(*this);
 }
 Operation::Operation(const Operation &other)
 {

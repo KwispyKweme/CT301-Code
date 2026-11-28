@@ -2,6 +2,7 @@
 #include <string>
 #include <stdexcept>
 #include <iostream>
+#include <memory>
 
 Element::Element(int newInt)
 {
@@ -115,6 +116,10 @@ std::ostream &operator<<(std::ostream &os, const Element &e)
     return e.Print(os);
 }
 */
+Element *Element::Clone() const
+{
+    return new Element(*this);
+}
 void Element::Print(std::ostream &os) const
 {
     if (double_type)

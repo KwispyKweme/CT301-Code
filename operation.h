@@ -6,14 +6,15 @@
 class Operation : public Element
 {
 private:
-    Element leftElem;
+    Element *leftElem;
     char op;
-    Element rightElem;
+    Element *rightElem;
 
 public:
     Operation(const std::string &element);
     Operation(const Element &leftElem, char op, const Element &rightElem);
     Operation(const Operation &other);
+    Element *Clone() const override;
     Operation &operator=(Operation other);
     virtual ~Operation();
     friend std::ostream &operator<<(std::ostream &, const Operation &);
