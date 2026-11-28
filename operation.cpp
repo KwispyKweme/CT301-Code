@@ -32,6 +32,11 @@ Element *Operation::Clone() const
 {
     return new Operation(*this);
 }
+Operation::~Operation()
+{
+    delete leftElem;
+    delete rightElem;
+}
 Operation::Operation(const Operation &other)
 {
 }
