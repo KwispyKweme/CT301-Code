@@ -104,7 +104,7 @@ Element operator/(const Element &left, const Element &right)
 }
 Element operator%(const Element &left, const Element &right)
 {
-    if (left.isDouble() || right.isDouble() || right.int_value == 0)
+    if (left.isDouble() || right.isDouble() || right.intValue() == 0)
     {
         throw std::domain_error("Modulo with floating point values or Zero is not allowed");
     }

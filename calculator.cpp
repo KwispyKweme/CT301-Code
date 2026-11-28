@@ -15,7 +15,7 @@ int Do_Math(const Element &left, char op, const Element &right)
             std::cout << (left + right) << std::endl;
             return 0;
         case '*':
-            std::cout << (left - right) << std::endl;
+            std::cout << (left * right) << std::endl;
             return 0;
         case '/':
             std::cout << (left / right) << std::endl;
