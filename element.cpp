@@ -110,12 +110,13 @@ Element operator%(const Element &left, const Element &right)
     }
     return Element(left.intValue() % right.intValue());
 }
-/*
+
 std::ostream &operator<<(std::ostream &os, const Element &e)
 {
-    return e.Print(os);
+    e.Print(os);
+    return os;
 }
-*/
+
 Element *Element::Clone() const
 {
     return new Element(*this);
