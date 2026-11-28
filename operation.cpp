@@ -23,11 +23,17 @@ Operation::Operation(const std::string &element)
         throw InvalidOperator("Invalid operator");
     }
 }
-/*
-Operation::Operation(const Element &leftElem, char op, const Element &rightElem) : leftElem(&leftElem), op(op), rightElem(&rightElem)
+
+Operation::Operation(const Element &leftElem, char op, const Element &rightElem) : leftElem(nullptr), op(op), rightElem(nullptr)
 {
+    if (op != '+' && op != '-' && op != '*' && op != '/' && op != '%')
+    {
+        throw InvalidOperator("Invalid Mathematical Operator");
+    }
+    this->leftElem = leftElem.Clone();
+    this->rightElem = rightElem.Clone();
 }
-*/
+
 Element *Operation::Clone() const
 {
     return new Operation(*this);
