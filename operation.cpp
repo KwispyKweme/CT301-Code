@@ -131,13 +131,15 @@ Operation::~Operation()
     delete leftElem;
     delete rightElem;
 }
-Operation::Operation(const Operation &other) : leftElem(nullptr), op(other.op), rightElem(nullptr)
+Operation::Operation(const Operation &other) : Element(other), leftElem(nullptr), op(other.op), rightElem(nullptr)
 {
     leftElem = other.leftElem->Clone();
     rightElem = other.rightElem->Clone();
 }
-std::ostream &operator<<(std::ostream &, const Operation &)
+std::ostream &operator<<(std::ostream &os, const Operation &o)
 {
+    o.Print(os);
+    return os;
 }
 void Operation::Print(std::ostream &os) const
 {

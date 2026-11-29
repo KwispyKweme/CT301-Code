@@ -21,6 +21,6 @@ public:
     int intValue() const override;
     bool isDouble() const override;
     virtual ~Operation();
-    friend std::ostream &operator<<(std::ostream &, const Operation &);
+    friend std::ostream &operator<<(std::ostream &os, const Operation &o);
     void Print(std::ostream &os) const override;
 };

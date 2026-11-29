@@ -5,33 +5,32 @@
 #include <fstream>
 #include <sstream>
 #include "element.h"
+#include "operation.h"
+#include "exceptions.h"
 int Do_Math(const Element &left, char op, const Element &right)
 {
     try
     {
-        switch (op)
-        {
-        case '+':
-            std::cout << (left + right) << std::endl;
-            return 0;
-        case '*':
-            std::cout << (left * right) << std::endl;
-            return 0;
-        case '/':
-            std::cout << (left / right) << std::endl;
-            return 0;
-        case '-':
-            std::cout << (left - right) << std::endl;
-            return 0;
-        case '%':
-            std::cout << (left % right) << std::endl;
-            return 0;
-        default:
-            std::cerr << "Invalid Operator" << std::endl;
-            return 4;
-        }
+        Operation equation(left, op, right);
+        std::cout << equation.Value() << std::endl;
+        return 0;
     }
-    catch (const std::domain_error &e)
+    catch (InvalidElement &e)
+    {
+        std::cerr << e.what() << std::endl;
+        return 3;
+    }
+    catch (InvalidOperator &e)
+    {
+        std::cerr << e.what() << std::endl;
+        return 4;
+    }
+    catch (DivideByZeroError &e)
+    {
+        std::cerr << e.what() << std::endl;
+        return 5;
+    }
+    catch (ModuloByDoubleError &e)
     {
         std::cerr << e.what() << std::endl;
         return 5;

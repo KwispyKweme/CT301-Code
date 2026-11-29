@@ -3,6 +3,7 @@
 #include <stdexcept>
 #include <iostream>
 #include <memory>
+#include "exceptions.h"
 
 Element::Element(int newInt)
 {
@@ -94,7 +95,7 @@ Element operator/(const Element &left, const Element &right)
 {
     if (right.Value() == 0)
     {
-        throw std::domain_error("Division by zero is not allowed");
+        throw DivideByZeroError("Cannot Divide By Zero");
     }
     if (left.isDouble() || right.isDouble())
     {
@@ -106,7 +107,7 @@ Element operator%(const Element &left, const Element &right)
 {
     if (left.isDouble() || right.isDouble() || right.intValue() == 0)
     {
-        throw std::domain_error("Modulo with floating point values or Zero is not allowed");
+        throw ModuloByDoubleError("Cannot use Modulo by zero or on Floating point values");
     }
     return Element(left.intValue() % right.intValue());
 }
