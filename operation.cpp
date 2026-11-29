@@ -95,6 +95,7 @@ double Operation::Value() const
 }
 bool Operation::isDouble() const
 {
+    return leftElem->isDouble() || rightElem->isDouble();
 }
 int Operation::intValue() const
 {
@@ -130,8 +131,10 @@ Operation::~Operation()
     delete leftElem;
     delete rightElem;
 }
-Operation::Operation(const Operation &other)
+Operation::Operation(const Operation &other) : leftElem(nullptr), op(other.op), rightElem(nullptr)
 {
+    leftElem = other.leftElem->Clone();
+    rightElem = other.rightElem->Clone();
 }
 std::ostream &operator<<(std::ostream &, const Operation &)
 {
