@@ -7,33 +7,48 @@
 #include "element.h"
 #include "operation.h"
 #include "exceptions.h"
-int Do_Math(const Element &left, char op, const Element &right)
+#include "parser.h"
+#include <unistd.h>
+int Do_Math(const std::string &equation)
 {
+    Parser parser;
+    Element *result = nullptr;
     try
     {
-        Operation equation(left, op, right);
-        std::cout << equation.Value() << std::endl;
+        result = parser.Parse(equation);
+        double value = result->Value();
+        std::cout << *result << " = " << value << std::endl;
+        delete result;
         return 0;
     }
     catch (InvalidElement &e)
     {
+        delete result;
         std::cerr << e.what() << std::endl;
         return 3;
     }
     catch (InvalidOperator &e)
     {
+        delete result;
         std::cerr << e.what() << std::endl;
         return 4;
     }
     catch (DivideByZeroError &e)
     {
+        delete result;
         std::cerr << e.what() << std::endl;
         return 5;
     }
     catch (ModuloByDoubleError &e)
     {
+        delete result;
         std::cerr << e.what() << std::endl;
         return 5;
+    }
+    catch (InvalidEquationStructure &e)
+    {
+        delete result;
+        std::cerr << e.what() << std::endl;
     }
 }
 
@@ -50,53 +65,17 @@ int FileMode(std::string File_Path)
     while (std::getline(file, line))
     {
         ++line_num;
-        if (line.find_first_not_of(" \t\n\r\v\f") == std::string::npos)
+        if (line.find_first_not_of(" \t\r\n\v\f") == std::string::npos)
         {
             continue;
         }
-        std::istringstream ss(line);
-        std::string left;
-        std::string op;
-        std::string right;
-        if (!(ss >> left >> op >> right))
+        int code = Do_Math(line);
+        if (code != 0)
         {
-            std::cerr << "Invalid equation on line " << line_num << std::endl;
-            return 2 + line_num;
+            std::cerr << "Error on line " << line_num <, std::endl;
+            return code;
         }
-        for (size_t i = 0; i < left.length(); ++i)
-        {
-            if (!std::isdigit(left[i]) && left[i] != '.')
-            {
-                std::cerr << "Left element contains a non-digit element on line " << line_num << std::endl;
-                return 2 + line_num;
-            }
-        }
-        for (size_t i = 0; i < right.length(); ++i)
-        {
-            if (!std::isdigit(right[i]) && right[i] != '.')
-            {
-                std::cerr << "Right element contains a non-digit element on line " << line_num << std::endl;
-                return 2 + line_num;
-            }
-        }
-        if ((op == "/" || op == "%") && stod(right) == 0)
-        {
-            std::cerr << "Division or Modulo by zero is not allowed on line " << line_num << std::endl;
-            return 2 + line_num;
-        }
-        if ((op == "%") && ((left.find('.') != std::string::npos || right.find('.') != std::string::npos)))
-        {
-            std::cerr << "Modulo is not allowed between floating point values on line " << line_num << std::endl;
-            return 2 + line_num;
-        }
-        if (op != "+" && op != "-" && op != "/" && op != "%" && op != "*")
-        {
-            std::cerr << "Invalid Mathematical Operator on line " << line_num << std::endl;
-            return 2 + line_num;
-        }
-        Do_Math(left, op[0], right);
     }
-    file.close();
     return 0;
 }
 int main(int argc, char *argv[])
