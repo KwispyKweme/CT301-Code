@@ -143,7 +143,7 @@ std::ostream &operator<<(std::ostream &os, const Operation &o)
 }
 void Operation::Print(std::ostream &os) const
 {
-    os << "(" << leftElem << op << rightElem << ")";
+    os << "(" << *leftElem << ' ' << op << ' ' << *rightElem << ")";
 }
 double Operation::DoubleValue() const
 {

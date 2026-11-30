@@ -113,4 +113,13 @@ int main(int argc, char *argv[])
         std::string equation = std::string(argv[optind]) + " " + argv[optind + 1] + " " + argv[optind + 2];
         return Do_Math(equation);
     }
+    else if (mode == 'f')
+    {
+        if (remaining_arguments != 0)
+        {
+            std::cerr << "-f only takes a filename" << std::endl;
+            return 1;
+        }
+        return FileMode(file);
+    }
 }
