@@ -2,6 +2,7 @@
 #include "operation.h"
 #include <sstream>
 #include "exceptions.h"
+#include "Trig_functions.h"
 
 Parser::Parser() {};
 int Parser::Precedence(char op)
@@ -81,6 +82,18 @@ Element *Parser::Parse(const std::string &equationStr)
                     ReduceTop(operands, operators);
                 }
                 operators.push(current);
+            }
+            else if (token == "sin")
+            {
+                operators.push('s');
+            }
+            else if (token == "cos")
+            {
+                operators.push('c');
+            }
+            else if (token == "tan")
+            {
+                operators.push('t');
             }
             else
             {
