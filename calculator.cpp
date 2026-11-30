@@ -72,7 +72,7 @@ int FileMode(std::string File_Path)
         int code = Do_Math(line);
         if (code != 0)
         {
-            std::cerr << "Error on line " << line_num <, std::endl;
+            std::cerr << "Error on line " << line_num << std::endl;
             return code;
         }
     }
@@ -80,56 +80,36 @@ int FileMode(std::string File_Path)
 }
 int main(int argc, char *argv[])
 {
-    if (argc == 1)
+    int opt;
+    char mode = 0;
+    std::string file;
+    while ((opt = getopt(argc, argv, "cf:")) != -1)
     {
-        std::cerr << "Usage: Enter either a filename to parse or an equation to be parsed in the format of \"Left_Element Operator Right_Element\"" << std::endl;
-        return 1;
+        if (opt == '?')
+        {
+            std::cout << "Please determine which mode you would like to use, -c for calculator/terminal, -f for filemode" << std::endl;
+            return 1;
+        }
+        if (mode != 0)
+        {
+            std::cerr << "Only one mode flag is allowed" << std::endl;
+            return 2;
+        }
+        mode = static_cast<char>(opt);
+        if (opt == 'f')
+        {
+            file = optarg;
+        }
     }
-    else if (argc == 2)
+    int remaining_arguments = argc - optind;
+    if (mode == 'c')
     {
-        FileMode(argv[1]);
-    }
-    else if (argc == 4) // Note, change this into a function when you get time
-    {
-        std::string left = argv[1];
-        std::string op = argv[2];
-        std::string right = argv[3];
-        for (size_t i = 0; i < left.length(); ++i)
+        if (remaining_arguments != 3)
         {
-            if (!std::isdigit(left[i]) && left[i] != '.')
-            {
-                std::cerr << "Left element contains a non-digit element" << std::endl;
-                return 3;
-            }
+            std::cerr << "-c requires exactly 3 arguments: ;eft operator right" << std::endl;
+            return 1;
         }
-        for (size_t i = 0; i < right.length(); ++i)
-        {
-            if (!std::isdigit(right[i]) && right[i] != '.')
-            {
-                std::cerr << "Right element contains a non-digit element" << std::endl;
-                return 3;
-            }
-        }
-        if ((op == "/" || op == "%") && stod(right) == 0)
-        {
-            std::cerr << "Division or Modulo by zero is not allowed" << std::endl;
-            return 5;
-        }
-        if (op != "+" && op != "-" && op != "/" && op != "%" && op != "*")
-        {
-            std::cerr << "Invalid Mathematical Operator" << std::endl;
-            return 4;
-        }
-        if ((op == "%") && ((left.find('.') != std::string::npos || right.find('.') != std::string::npos)))
-        {
-            std::cerr << "Modulo is not allowed between floating point values" << std::endl;
-            return 5;
-        }
-        Do_Math(left, op[0], right);
-    }
-    else
-    {
-        std::cerr << "Invalid number of arguments" << std::endl;
-        return 2;
+        std::string equation = std::string(argv[optind]) + " " + argv[optind + 1] + " " + argv[optind + 2];
+        return Do_Math(equation);
     }
 }
