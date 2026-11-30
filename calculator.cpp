@@ -49,6 +49,7 @@ int Do_Math(const std::string &equation)
     {
         delete result;
         std::cerr << e.what() << std::endl;
+        return 6;
     }
 }
 

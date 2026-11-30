@@ -145,3 +145,27 @@ void Operation::Print(std::ostream &os) const
 {
     os << "(" << leftElem << op << rightElem << ")";
 }
+double Operation::DoubleValue() const
+{
+    double left = leftElem->DoubleValue();
+    double right = rightElem->DoubleValue();
+    switch (op)
+    {
+    case '+':
+        return left + right;
+    case '-':
+        return left - right;
+    case '*':
+        return left * right;
+    case '/':
+        if (right == 0)
+        {
+            throw DivideByZeroError("Cannot divide by Zero");
+        }
+        return left / right;
+    case '%':
+        throw ModuloByDoubleError("Cannot use Modulo on Floating-Point values");
+    default:
+        throw InvalidOperator("Invalid Mathematical Operator");
+    }
+}

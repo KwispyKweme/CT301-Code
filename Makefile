@@ -11,10 +11,10 @@ Debug = -g
 HWNUM = HW3
 
 # Rename this to the name of your main file
-SRC = calculator.cpp element.cpp operation.cpp
+SRC = calculator.cpp element.cpp operation.cpp parser.cpp
 MAIN = calculator.cpp
-HEADER =  element.h operation.h
-OBJ = element.o
+HEADER =  element.h operation.h parser.h exceptions.h
+OBJ = element.o operation.o parser.o
 
 #Update this with your first and last name
 TARNAME = Noah_Sexton

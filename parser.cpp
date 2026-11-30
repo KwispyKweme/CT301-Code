@@ -99,6 +99,7 @@ Element *Parser::Parse(const std::string &equationStr)
         {
             throw InvalidElement("Malformed Expression");
         }
+        return operands.top();
     }
     catch (...)
     {
