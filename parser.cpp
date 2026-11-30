@@ -73,9 +73,40 @@ Element *Parser::Parse(const std::string &equationStr)
                 }
                 operators.pop();
             }
+            else if (token.size() == 1 && (token[0] == '+' || token[0] == '-' || token[0] == '*' || token[0] == '/' || token[0] == '%'))
+            {
+                char current = token[0];
+                while (!operators.empty() && operators.top() != '(' && (Precedence(operators.top()) >= Precedence(current)))
+                {
+                    ReduceTop(operands, operators);
+                }
+                operators.push(current);
+            }
+            else
+            {
+                operands.push(new Element(token));
+            }
+        }
+        while (!operators.empty())
+        {
+            if (operators.top() == '(')
+            {
+                throw InvalidEquationStructure("Unmatched Parentheses");
+            }
+            ReduceTop(operands, operators);
+        }
+        if (operands.size() != 1)
+        {
+            throw InvalidElement("Malformed Expression");
         }
     }
     catch (...)
     {
+        while (!operands.empty())
+        {
+            delete operands.top();
+            operands.pop();
+        }
+        throw;
     }
 }
