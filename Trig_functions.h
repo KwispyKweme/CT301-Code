@@ -1,12 +1,22 @@
-#ifndef Trig_functions_h
+#pragma once
 #include "element.h"
-#define Trig_functions_h
+#include <iostream>
 
 class Trig_functions : public Element
 {
+private:
+    char func;
+    Element *arg;
+
 public:
-    double sine(double angle);
-    double cosine(double angle);
-    double tangent(double angle);
+    Trig_functions(char func, const Element &arg);
+    Trig_functions(const Trig_functions &other);
+    Trig_functions &operator=(Trig_functions other);
+    ~Trig_functions() override;
+    Element *Clone() const override;
+    double Value() const override;
+    double DoubleValue() const override;
+    int intValue() const override;
+    bool isDouble() const override;
+    void Print(std::ostream &os) const override;
 };
-#endif
