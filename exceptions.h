@@ -22,3 +22,8 @@ class ModuloByDoubleError : public std::domain_error
 public:
     ModuloByDoubleError(const std::string &message) : std::domain_error(message) {}
 };
+class InvalidEquationStructure : std::invalid_argument
+{
+public:
+    InvalidEquationStructure(const std::string &message) : std::invalid_argument(message) {}
+};

@@ -10,4 +10,5 @@ public:
 
 private:
     static int Precedence(char op);
+    void ReduceTop(std::stack<Element *> &operands, std::stack<char> &operators);
 };
