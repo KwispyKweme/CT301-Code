@@ -34,3 +34,4 @@ IMPORTANT -- DO NOT ATTEMPT TO USE TRIG FUNCTIONS!. THEY DO NOT WORK CORRECTLY A
 
 Additional Notes: 
 - Because of the way I am handling printing, an extra pair of parentheses will be added to equations when they are printed out. This is expected behavior and doesn't affect calculations. 
+- Filemode_test.txt is my test file for filemode and for the functionality of the classes in that mode. Feel free to use it for your own testing, or make your own.
