@@ -22,10 +22,13 @@ Parser.cpp
 
 Element.cpp
             - This class serves to handle Element objects, which are usually the operands within an Operation object.
+            
 
 Operation.cpp -This class inherits from Element, overriding most of its functions in order to create an operation Object using element objects and operator. 
 
 Trig_functins.cpp - This class also inherits from Element and uses it's own versions of its functions. This serves to provide functionality to create Trig_function objects, provided the functions are sine, cosine or tangent. Currently, calling something like sin( 50 ), throws a fatal error as it hasn't been fully implemented into parser or Do_math. 
+
+IMPORTANT -- DO NOT ATTEMPT TO USE TRIG FUNCTIONS!. THEY DO NOT WORK CORRECTLY AT THIS TIME. I WILL FIX THIS FUNCTIONALITY LATER THIS WEEK.
 
 
 
